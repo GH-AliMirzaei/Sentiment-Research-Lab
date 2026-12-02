@@ -1,0 +1,553 @@
+{
+  "project": "P03 ATESA-BAERT inspired two-stage BERT-only linear head baseline",
+  "not_an_exact_reproduction": true,
+  "limitations": [
+    "No BART or six-member heterogeneous ensemble",
+    "MAMS-ATSA only, not SemEval 2016",
+    "Independent subword IOB + aspect-pair implementation; not author code"
+  ],
+  "dataset": "MAMS-ATSA",
+  "split_manifest": {
+    "splits": {
+      "train": {
+        "sentences": 4297,
+        "aspect_instances": 11186,
+        "polarities": {
+          "negative": 2764,
+          "neutral": 5042,
+          "positive": 3380
+        },
+        "ate_single_iob_overlap_audit": {
+          "affected_sentences": 8,
+          "gold_aspects_not_encodable_in_one_iob_sequence": 8,
+          "example_sentence_ids_first_10": [
+            "233",
+            "1191",
+            "1203",
+            "1594",
+            "2385",
+            "2645",
+            "3865",
+            "3903"
+          ],
+          "policy": "ATSA and evaluation retain ALL original spans; only ATE training labels use deterministic maximum-cardinality non-overlap projection"
+        }
+      },
+      "val": {
+        "sentences": 500,
+        "aspect_instances": 1332,
+        "polarities": {
+          "negative": 325,
+          "neutral": 604,
+          "positive": 403
+        },
+        "ate_single_iob_overlap_audit": {
+          "affected_sentences": 0,
+          "gold_aspects_not_encodable_in_one_iob_sequence": 0,
+          "example_sentence_ids_first_10": [],
+          "policy": "ATSA and evaluation retain ALL original spans; only ATE training labels use deterministic maximum-cardinality non-overlap projection"
+        }
+      },
+      "test": {
+        "sentences": 500,
+        "aspect_instances": 1336,
+        "polarities": {
+          "negative": 329,
+          "neutral": 607,
+          "positive": 400
+        },
+        "ate_single_iob_overlap_audit": {
+          "affected_sentences": 0,
+          "gold_aspects_not_encodable_in_one_iob_sequence": 0,
+          "example_sentence_ids_first_10": [],
+          "policy": "ATSA and evaluation retain ALL original spans; only ATE training labels use deterministic maximum-cardinality non-overlap projection"
+        }
+      }
+    },
+    "cross_split_duplicate_sentence_audit": {
+      "train_val_text_groups": 0,
+      "train_test_text_groups": 0,
+      "val_test_text_groups": 0
+    },
+    "policy": "official MAMS ATSA splits unchanged; no test use for model selection",
+    "dataset": "MAMS-ATSA (original XML, not ACSA)",
+    "source": "https://github.com/siat-nlp/MAMS-for-ABSA",
+    "source_files_sha256": {
+      "train": "26ba39142b28169ebc80408294f4e27493bd1e127c6aa2e85ab4bc750bf8017a",
+      "val": "5b7d225e2f9482a3814f15aed04ff8323105171a47d22d9899d871c4e0ba86ca",
+      "test": "f1a5f53b785335e9c57a1f82b1415026f821040b9e9662a2e467d47a54f20aa9"
+    }
+  },
+  "git_commit_before_this_run": "a3fe92c63aad29034f7b06beea4d42e8a6df004b",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "device": "cuda"
+  },
+  "hyperparameters": {
+    "encoder": "google-bert/bert-base-uncased",
+    "head": "linear",
+    "epochs": 5,
+    "batch_size": 2,
+    "learning_rate": 2e-05,
+    "max_length": 96,
+    "seed": 42
+  },
+  "validation_selected_training": [
+    {
+      "task": "ate",
+      "head": "linear",
+      "best_epoch": 2,
+      "best_validation_score": 0.7636491722437477,
+      "validation_selection": "ATE span exact F1",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.17864183969349223,
+          "validation": {
+            "precision": 0.6797066014669927,
+            "recall": 0.8348348348348348,
+            "f1": 0.7493261455525606,
+            "tp": 1112,
+            "fp": 524,
+            "fn": 220,
+            "loss": 0.16198540819622576
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.11909241556599698,
+          "validation": {
+            "precision": 0.7193098871930989,
+            "recall": 0.8138138138138138,
+            "f1": 0.7636491722437477,
+            "tp": 1084,
+            "fp": 423,
+            "fn": 248,
+            "loss": 0.15431978089455514
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.08115482857053508,
+          "validation": {
+            "precision": 0.754601226993865,
+            "recall": 0.7387387387387387,
+            "f1": 0.7465857359635811,
+            "tp": 984,
+            "fp": 320,
+            "fn": 348,
+            "loss": 0.19634636409336234
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.052176972073041186,
+          "validation": {
+            "precision": 0.7244414353419093,
+            "recall": 0.8033033033033034,
+            "f1": 0.7618369526521893,
+            "tp": 1070,
+            "fp": 407,
+            "fn": 262,
+            "loss": 0.23400336911180056
+          }
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.035596674063595526,
+          "validation": {
+            "precision": 0.7496350364963503,
+            "recall": 0.771021021021021,
+            "f1": 0.7601776461880088,
+            "tp": 1027,
+            "fp": 343,
+            "fn": 305,
+            "loss": 0.28130022993510645
+          }
+        }
+      ],
+      "local_weights": "runs\\p03_atesa\\mams_bert_linear_5epochs_seed42\\ate_linear_best.pt"
+    },
+    {
+      "task": "atsa",
+      "head": "linear",
+      "best_epoch": 2,
+      "best_validation_score": 0.8164245233090245,
+      "validation_selection": "ATSA macro F1",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9021014568738769,
+          "validation": {
+            "accuracy": 0.8168168168168168,
+            "macro_f1": 0.8089519796868593,
+            "loss": 0.8589555987920094,
+            "confusion_matrix": [
+              [
+                258,
+                39,
+                28
+              ],
+              [
+                45,
+                520,
+                39
+              ],
+              [
+                31,
+                62,
+                310
+              ]
+            ],
+            "classification_report": {
+              "negative": {
+                "precision": 0.7724550898203593,
+                "recall": 0.7938461538461539,
+                "f1-score": 0.7830045523520486,
+                "support": 325.0
+              },
+              "neutral": {
+                "precision": 0.8373590982286635,
+                "recall": 0.8609271523178808,
+                "f1-score": 0.8489795918367347,
+                "support": 604.0
+              },
+              "positive": {
+                "precision": 0.8222811671087533,
+                "recall": 0.7692307692307693,
+                "f1-score": 0.7948717948717948,
+                "support": 403.0
+              },
+              "accuracy": 0.8168168168168168,
+              "macro avg": {
+                "precision": 0.8106984517192587,
+                "recall": 0.8080013584649346,
+                "f1-score": 0.8089519796868593,
+                "support": 1332.0
+              },
+              "weighted avg": {
+                "precision": 0.8169610434433612,
+                "recall": 0.8168168168168168,
+                "f1-score": 0.8165116263642169,
+                "support": 1332.0
+              }
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6061667934334515,
+          "validation": {
+            "accuracy": 0.8228228228228228,
+            "macro_f1": 0.8164245233090245,
+            "loss": 0.9696725055658575,
+            "confusion_matrix": [
+              [
+                260,
+                42,
+                23
+              ],
+              [
+                38,
+                526,
+                40
+              ],
+              [
+                26,
+                67,
+                310
+              ]
+            ],
+            "classification_report": {
+              "negative": {
+                "precision": 0.8024691358024691,
+                "recall": 0.8,
+                "f1-score": 0.8012326656394453,
+                "support": 325.0
+              },
+              "neutral": {
+                "precision": 0.8283464566929134,
+                "recall": 0.8708609271523179,
+                "f1-score": 0.8490718321226796,
+                "support": 604.0
+              },
+              "positive": {
+                "precision": 0.8310991957104558,
+                "recall": 0.7692307692307693,
+                "f1-score": 0.7989690721649485,
+                "support": 403.0
+              },
+              "accuracy": 0.8228228228228228,
+              "macro avg": {
+                "precision": 0.8206382627352795,
+                "recall": 0.8133638987943623,
+                "f1-score": 0.8164245233090245,
+                "support": 1332.0
+              },
+              "weighted avg": {
+                "precision": 0.822865394031258,
+                "recall": 0.8228228228228228,
+                "f1-score": 0.8222406449079522,
+                "support": 1332.0
+              }
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.39306296158536014,
+          "validation": {
+            "accuracy": 0.81006006006006,
+            "macro_f1": 0.8038190057324949,
+            "loss": 1.302650958485709,
+            "confusion_matrix": [
+              [
+                272,
+                27,
+                26
+              ],
+              [
+                60,
+                492,
+                52
+              ],
+              [
+                42,
+                46,
+                315
+              ]
+            ],
+            "classification_report": {
+              "negative": {
+                "precision": 0.7272727272727273,
+                "recall": 0.8369230769230769,
+                "f1-score": 0.7782546494992847,
+                "support": 325.0
+              },
+              "neutral": {
+                "precision": 0.8707964601769912,
+                "recall": 0.8145695364238411,
+                "f1-score": 0.8417450812660393,
+                "support": 604.0
+              },
+              "positive": {
+                "precision": 0.8015267175572519,
+                "recall": 0.7816377171215881,
+                "f1-score": 0.7914572864321608,
+                "support": 403.0
+              },
+              "accuracy": 0.81006006006006,
+              "macro avg": {
+                "precision": 0.7998653016689902,
+                "recall": 0.8110434434895021,
+                "f1-score": 0.8038190057324949,
+                "support": 1332.0
+              },
+              "weighted avg": {
+                "precision": 0.8148197939084922,
+                "recall": 0.81006006006006,
+                "f1-score": 0.8110390965496367,
+                "support": 1332.0
+              }
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.26952309120794793,
+          "validation": {
+            "accuracy": 0.816066066066066,
+            "macro_f1": 0.8095114550463052,
+            "loss": 1.1958366618662575,
+            "confusion_matrix": [
+              [
+                252,
+                42,
+                31
+              ],
+              [
+                33,
+                518,
+                53
+              ],
+              [
+                24,
+                62,
+                317
+              ]
+            ],
+            "classification_report": {
+              "negative": {
+                "precision": 0.8155339805825242,
+                "recall": 0.7753846153846153,
+                "f1-score": 0.7949526813880127,
+                "support": 325.0
+              },
+              "neutral": {
+                "precision": 0.8327974276527331,
+                "recall": 0.8576158940397351,
+                "f1-score": 0.8450244698205547,
+                "support": 604.0
+              },
+              "positive": {
+                "precision": 0.7905236907730673,
+                "recall": 0.7866004962779156,
+                "f1-score": 0.7885572139303483,
+                "support": 403.0
+              },
+              "accuracy": 0.816066066066066,
+              "macro avg": {
+                "precision": 0.8129516996694415,
+                "recall": 0.8065336685674221,
+                "f1-score": 0.8095114550463052,
+                "support": 1332.0
+              },
+              "weighted avg": {
+                "precision": 0.8157952232530911,
+                "recall": 0.816066066066066,
+                "f1-score": 0.8157229417692564,
+                "support": 1332.0
+              }
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.20188218633326738,
+          "validation": {
+            "accuracy": 0.8093093093093093,
+            "macro_f1": 0.8056201765661117,
+            "loss": 1.3395436139670545,
+            "confusion_matrix": [
+              [
+                261,
+                31,
+                33
+              ],
+              [
+                45,
+                482,
+                77
+              ],
+              [
+                25,
+                43,
+                335
+              ]
+            ],
+            "classification_report": {
+              "negative": {
+                "precision": 0.7885196374622356,
+                "recall": 0.803076923076923,
+                "f1-score": 0.7957317073170732,
+                "support": 325.0
+              },
+              "neutral": {
+                "precision": 0.8669064748201439,
+                "recall": 0.7980132450331126,
+                "f1-score": 0.8310344827586207,
+                "support": 604.0
+              },
+              "positive": {
+                "precision": 0.7528089887640449,
+                "recall": 0.8312655086848635,
+                "f1-score": 0.7900943396226415,
+                "support": 403.0
+              },
+              "accuracy": 0.8093093093093093,
+              "macro avg": {
+                "precision": 0.8027450336821415,
+                "recall": 0.8107852255982997,
+                "f1-score": 0.8056201765661117,
+                "support": 1332.0
+              },
+              "weighted avg": {
+                "precision": 0.8132600716505282,
+                "recall": 0.8093093093093093,
+                "f1-score": 0.8100342727719071,
+                "support": 1332.0
+              }
+            }
+          }
+        }
+      ],
+      "local_weights": "runs\\p03_atesa\\mams_bert_linear_5epochs_seed42\\atsa_linear_best.pt"
+    }
+  ],
+  "test_ate_exact_span": {
+    "precision": 0.7140052356020943,
+    "recall": 0.8166167664670658,
+    "f1": 0.7618715083798884,
+    "tp": 1091,
+    "fp": 437,
+    "fn": 245,
+    "loss": 0.1514873652907554
+  },
+  "test_atsa_gold_aspect": {
+    "accuracy": 0.8211077844311377,
+    "macro_f1": 0.8139367606490661,
+    "loss": 1.0016682616506096,
+    "confusion_matrix": [
+      [
+        261,
+        37,
+        31
+      ],
+      [
+        41,
+        519,
+        47
+      ],
+      [
+        28,
+        55,
+        317
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.7909090909090909,
+        "recall": 0.7933130699088146,
+        "f1-score": 0.7921092564491654,
+        "support": 329.0
+      },
+      "neutral": {
+        "precision": 0.8494271685761048,
+        "recall": 0.8550247116968699,
+        "f1-score": 0.8522167487684729,
+        "support": 607.0
+      },
+      "positive": {
+        "precision": 0.8025316455696202,
+        "recall": 0.7925,
+        "f1-score": 0.7974842767295598,
+        "support": 400.0
+      },
+      "accuracy": 0.8211077844311377,
+      "macro avg": {
+        "precision": 0.8142893016849385,
+        "recall": 0.8136125938685614,
+        "f1-score": 0.8139367606490661,
+        "support": 1336.0
+      },
+      "weighted avg": {
+        "precision": 0.8209760781905948,
+        "recall": 0.8211077844311377,
+        "f1-score": 0.8210278612021426,
+        "support": 1336.0
+      }
+    }
+  },
+  "test_end_to_end_exact_aspect_polarity": {
+    "precision": 0.5962041884816754,
+    "recall": 0.6818862275449101,
+    "f1": 0.6361731843575419,
+    "tp": 911,
+    "fp": 617,
+    "fn": 425
+  },
+  "test_evaluated_once_after_validation_selection": true,
+  "timestamp_utc": "2026-12-02T17:44:33.094709+00:00"
+}
