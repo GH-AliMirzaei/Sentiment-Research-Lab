@@ -1,0 +1,147 @@
+{
+  "paper_id": "P02",
+  "dataset": "SemEval 2014 Restaurant (ABSA-PyTorch processed 3-line version)",
+  "reproduction_level": "independent architecture-inspired baseline; NOT exact SD-GCN author code",
+  "evaluation_note": "Test is evaluated once after validation Macro-F1 checkpoint selection; validation is created from original training data, not the authors' split.",
+  "method": "BERT-base-uncased + learned biaffine relation graph + multi-channel GCN",
+  "data_sources": {
+    "train": {
+      "url": "https://raw.githubusercontent.com/songyouwei/ABSA-PyTorch/master/datasets/semeval14/Restaurants_Train.xml.seg",
+      "sha256": "179e03965ad30f9c6348b5eb3ea0f285fd6952c7914489c5539ed65ffef5c66a",
+      "records": 3608,
+      "local_file": "Restaurants_Train.xml.seg"
+    },
+    "test": {
+      "url": "https://raw.githubusercontent.com/songyouwei/ABSA-PyTorch/master/datasets/semeval14/Restaurants_Test_Gold.xml.seg",
+      "sha256": "9492e95146e4f650da5109a2a2da4ae9e3f2440b7fccadac2100b3c2bd9dee0a",
+      "records": 1120,
+      "local_file": "Restaurants_Test_Gold.xml.seg"
+    }
+  },
+  "data_splitting": {
+    "splitting_policy": "Group by exact case-folded sentence; random 10% validation (NOT official author split)",
+    "seed": 42,
+    "validation_fraction": 0.1,
+    "train_raw_sha256": "179e03965ad30f9c6348b5eb3ea0f285fd6952c7914489c5539ed65ffef5c66a",
+    "test_raw_sha256": "9492e95146e4f650da5109a2a2da4ae9e3f2440b7fccadac2100b3c2bd9dee0a",
+    "counts": {
+      "train": 3239,
+      "valid": 368,
+      "test": 1120
+    },
+    "original_train_records": 3608,
+    "overlap_audit": {
+      "policy": "Exclude exact case-folded test sentence groups from train only; leave test unchanged",
+      "overlapping_sentence_groups": 1,
+      "excluded_original_train_records": 1
+    },
+    "label_counts": {
+      "train": {
+        "negative": 724,
+        "neutral": 579,
+        "positive": 1936
+      },
+      "valid": {
+        "positive": 227,
+        "negative": 83,
+        "neutral": 58
+      },
+      "test": {
+        "positive": 728,
+        "neutral": 196,
+        "negative": 196
+      }
+    }
+  },
+  "git_commit_at_run": "a84f11a0cdcf8b612594e92fb549c0bbb996c645",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "config": {
+    "encoder": "bert",
+    "encoder_name": "google-bert/bert-base-uncased",
+    "seed": 42,
+    "learning_rate": 2e-05,
+    "epochs": 1,
+    "batch_size": 2,
+    "max_length": 128,
+    "data_counts": {
+      "train": 3239,
+      "valid": 368,
+      "test": 1120
+    },
+    "split_sha256": {
+      "train": "24a2b7c3ec6127ef54400de9366e139768679190fc3cc0487ec82a33d6e5259a",
+      "valid": "f1b80aee627c07662834f70db874af17688c91c9a508625cf59d98233cf5e9d6",
+      "test": "0cbb77a9683c3f0233eda44807f4462eaddbc66518db94e6c093b251e21adc53"
+    }
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8624715948960924,
+      "val_accuracy": 0.7907608695652174,
+      "val_macro_f1": 0.7155498045369292
+    }
+  ],
+  "best_validation_macro_f1": 0.7155498045369292,
+  "test_metrics": {
+    "accuracy": 0.8339285714285715,
+    "macro_f1": 0.7485990720451551,
+    "loss": 0.6590639456320787,
+    "confusion_matrix": [
+      [
+        169,
+        11,
+        16
+      ],
+      [
+        38,
+        88,
+        70
+      ],
+      [
+        28,
+        23,
+        677
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.7191489361702128,
+        "recall": 0.8622448979591837,
+        "f1-score": 0.7842227378190255,
+        "support": 196.0
+      },
+      "neutral": {
+        "precision": 0.7213114754098361,
+        "recall": 0.4489795918367347,
+        "f1-score": 0.5534591194968553,
+        "support": 196.0
+      },
+      "positive": {
+        "precision": 0.8872870249017037,
+        "recall": 0.929945054945055,
+        "f1-score": 0.9081153588195842,
+        "support": 728.0
+      },
+      "accuracy": 0.8339285714285715,
+      "macro avg": {
+        "precision": 0.7759158121605841,
+        "recall": 0.7470565149136578,
+        "f1-score": 0.7485990720451551,
+        "support": 1120.0
+      },
+      "weighted avg": {
+        "precision": 0.828817138212616,
+        "recall": 0.8339285714285715,
+        "f1-score": 0.8243693082630088,
+        "support": 1120.0
+      }
+    }
+  }
+}
