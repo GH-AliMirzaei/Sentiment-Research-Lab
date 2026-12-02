@@ -1,0 +1,301 @@
+{
+  "status": "completed",
+  "paper": "Fehle et al. 2026, Knowledge-Based Systems 336 115277",
+  "method": "Independent architecture-inspired laptop baseline; not official reproduction",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "fine_tuning": "fp16 LoRA, not quantized QLoRA",
+  "task": "acsa",
+  "data": {
+    "dataset": "SemEval-2016 Task5 Restaurants (corrected XML third-party mirror)",
+    "source_train_url": "https://raw.githubusercontent.com/YaxinCui/ABSADataset/main/SemEval2016Task5Corrected/train/restaurants_train_english.xml",
+    "source_test_url": "https://raw.githubusercontent.com/YaxinCui/ABSADataset/main/SemEval2016Task5Corrected/test/restaurants_test_english.xml",
+    "splits": {
+      "train": {
+        "sentences": 1699,
+        "category_polarity_pairs": 1956,
+        "polarities": {
+          "negative": 596,
+          "neutral": 87,
+          "positive": 1273
+        }
+      },
+      "validation": {
+        "sentences": 298,
+        "category_polarity_pairs": 341,
+        "polarities": {
+          "negative": 103,
+          "neutral": 13,
+          "positive": 225
+        }
+      },
+      "test": {
+        "sentences": 676,
+        "category_polarity_pairs": 751,
+        "polarities": {
+          "negative": 195,
+          "neutral": 42,
+          "positive": 514
+        }
+      }
+    },
+    "original_training_sentences": 2000,
+    "raw_xml_sha256": {
+      "train": "94dbfd15d8cc344d603d101aea2a4006cc3b66a5f9f45a93fa2ee365a76fa015",
+      "test": "46a819bfa8d808febc928a1f8b79d619a87ca860dfd1c7d945048950ee5ee43a"
+    },
+    "validation_split": {
+      "excluded_train_records_overlapping_original_test": 3,
+      "split_policy": "original test untouched; 15% validation grouped by normalized sentence",
+      "seed": 42,
+      "validation_fraction": 0.15
+    },
+    "test_policy": "Original SemEval2016 corrected mirrored test unchanged; test never used for checkpoint selection",
+    "original_paper_pipeline": "LLaMA3-8B QLoRA/Unsloth, 4 tasks, EN/DE; THIS BASELINE: Qwen0.5B LoRA, Rest16 ACSA"
+  },
+  "hyperparameters": {
+    "epochs": 5,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "train_size_requested": 50,
+    "train_size_actual": 50,
+    "learning_rate": 0.0002,
+    "max_length": 320,
+    "max_new_tokens": 96,
+    "seed": 42,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05
+  },
+  "selection": "Maximize full validation set-based exact tuple micro-F1; test evaluated once after selection",
+  "best_epoch": 2,
+  "best_validation_micro_f1": 0.5264750378214825,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.67668625023216,
+      "validation": {
+        "micro_precision": 0.245014245014245,
+        "micro_recall": 0.25219941348973607,
+        "micro_f1": 0.2485549132947977,
+        "exact_sentence_accuracy": 0.2080536912751678,
+        "tp": 86,
+        "fp": 265,
+        "fn": 255,
+        "sentences": 298,
+        "invalid_json_or_labels": 1,
+        "invalid_prediction_examples_first_5": [
+          {
+            "row_id": "530517:2",
+            "prediction_excerpt": "[\"RESTAURANT#SERVICE#GENERAL|positive\"]"
+          }
+        ],
+        "generation_seconds": 554.58,
+        "evaluation_protocol": "set-based exact CATEGORY|polarity tuple micro-F1; invalid output -> empty list"
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.650309496074915,
+      "validation": {
+        "micro_precision": 0.54375,
+        "micro_recall": 0.5102639296187683,
+        "micro_f1": 0.5264750378214825,
+        "exact_sentence_accuracy": 0.39932885906040266,
+        "tp": 174,
+        "fp": 146,
+        "fn": 167,
+        "sentences": 298,
+        "invalid_json_or_labels": 6,
+        "invalid_prediction_examples_first_5": [
+          {
+            "row_id": "TM#4:3",
+            "prediction_excerpt": "[\"FOOD#SPICY|negative\",\"FOOD#OILY|negative\"]"
+          },
+          {
+            "row_id": "1167434:6",
+            "prediction_excerpt": "[\"FOOD#DISGUSTIBLE|negative\"]"
+          },
+          {
+            "row_id": "553097:2",
+            "prediction_excerpt": "[\"FOOD#TASTELESS|negative\",\"FOOD#TOASTY|negative\"]"
+          },
+          {
+            "row_id": "1451109:1",
+            "prediction_excerpt": "[\"DISNEY#QUALITIES|positive\"]"
+          },
+          {
+            "row_id": "620892:4",
+            "prediction_excerpt": "[\"WINE#QUALITY|negative\"]"
+          }
+        ],
+        "generation_seconds": 504.48,
+        "evaluation_protocol": "set-based exact CATEGORY|polarity tuple micro-F1; invalid output -> empty list"
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2968638553842902,
+      "validation": {
+        "micro_precision": 0.5019762845849802,
+        "micro_recall": 0.3724340175953079,
+        "micro_f1": 0.4276094276094276,
+        "exact_sentence_accuracy": 0.33221476510067116,
+        "tp": 127,
+        "fp": 126,
+        "fn": 214,
+        "sentences": 298,
+        "invalid_json_or_labels": 3,
+        "invalid_prediction_examples_first_5": [
+          {
+            "row_id": "TM#3:3",
+            "prediction_excerpt": "[\"FOOD#QUALITY|positive\",\"PLACE#GENERAL|positive\"]"
+          },
+          {
+            "row_id": "CLF#3:24",
+            "prediction_excerpt": "[\"DRINKS#NEGATIVE|negative\"]"
+          },
+          {
+            "row_id": "DBG#7:14",
+            "prediction_excerpt": "[\"FOOD#NEGATIVE|negative\"]"
+          }
+        ],
+        "generation_seconds": 389.26,
+        "evaluation_protocol": "set-based exact CATEGORY|polarity tuple micro-F1; invalid output -> empty list"
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2141675090789795,
+      "validation": {
+        "micro_precision": 0.40555555555555556,
+        "micro_recall": 0.4281524926686217,
+        "micro_f1": 0.41654778887303856,
+        "exact_sentence_accuracy": 0.29194630872483224,
+        "tp": 146,
+        "fp": 214,
+        "fn": 195,
+        "sentences": 298,
+        "invalid_json_or_labels": 7,
+        "invalid_prediction_examples_first_5": [
+          {
+            "row_id": "Z#7:5",
+            "prediction_excerpt": "[\"FOOD#APPROPRIATE|negative\",\"FOOD#UNCOOKED|negative\"]"
+          },
+          {
+            "row_id": "476473:0",
+            "prediction_excerpt": "[\"FOOD#STYLE_OPTIONS|MISCELLANEOUS|Margherita|positive\"]"
+          },
+          {
+            "row_id": "449802:1",
+            "prediction_excerpt": "[\"TOASTING#NEGATIVE\"]"
+          },
+          {
+            "row_id": "758263:1",
+            "prediction_excerpt": "[\"FOOD#QUALITY|RATING|positive\"]"
+          },
+          {
+            "row_id": "620892:4",
+            "prediction_excerpt": "[\"WINE#STYLE_OPTIONS|negative\"]"
+          }
+        ],
+        "generation_seconds": 496.86,
+        "evaluation_protocol": "set-based exact CATEGORY|polarity tuple micro-F1; invalid output -> empty list"
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2574418907333165,
+      "validation": {
+        "micro_precision": 0.4732142857142857,
+        "micro_recall": 0.31085043988269795,
+        "micro_f1": 0.3752212389380531,
+        "exact_sentence_accuracy": 0.33221476510067116,
+        "tp": 106,
+        "fp": 118,
+        "fn": 235,
+        "sentences": 298,
+        "invalid_json_or_labels": 23,
+        "invalid_prediction_examples_first_5": [
+          {
+            "row_id": "1395421:3",
+            "prediction_excerpt": "[\"GARDEN#GENERAL|positive\"]"
+          },
+          {
+            "row_id": "Z#7:5",
+            "prediction_excerpt": "[\"FOOD#APPROPRIATE|negative\"]"
+          },
+          {
+            "row_id": "535171:3",
+            "prediction_excerpt": "[\"RESTAURANT#AMBIENCE#GENERAL|neutral\",\"RESTAURANT#SERVICE#GENERAL|positive\"]"
+          },
+          {
+            "row_id": "1609375:1",
+            "prediction_excerpt": "[\"FOOD|positive\",\"DRINKS|positive\",\"ATmosphere|neutral\"]"
+          },
+          {
+            "row_id": "505535:1",
+            "prediction_excerpt": "[\"FOOD#OILINESS|negative\",\"FOOD#QUALITY|positive\"]"
+          }
+        ],
+        "generation_seconds": 407.62,
+        "evaluation_protocol": "set-based exact CATEGORY|polarity tuple micro-F1; invalid output -> empty list"
+      }
+    }
+  ],
+  "test_metrics": {
+    "micro_precision": 0.5102599179206566,
+    "micro_recall": 0.4966711051930759,
+    "micro_f1": 0.5033738191632928,
+    "exact_sentence_accuracy": 0.40088757396449703,
+    "tp": 373,
+    "fp": 358,
+    "fn": 378,
+    "sentences": 676,
+    "invalid_json_or_labels": 11,
+    "invalid_prediction_examples_first_5": [
+      {
+        "row_id": "en_ProfessorThom's_478606540:1",
+        "prediction_excerpt": "[\"BAR#GENERAL|positive\"]"
+      },
+      {
+        "row_id": "en_BlueRibbonSushi_478218520:4",
+        "prediction_excerpt": "[\"FOOD#SIZE|negative\"]"
+      },
+      {
+        "row_id": "en_Ray'sBoathouse_477775917:3",
+        "prediction_excerpt": "[\"WINE#PRICES|positive\"]"
+      },
+      {
+        "row_id": "en_SchoonerOrLater_477965689:0",
+        "prediction_excerpt": "[\"FOOD#QUALITY|positive\",\"FOOD#ATTRACTION|positive\"]"
+      },
+      {
+        "row_id": "en_MiopostoCaffe_478542921:2",
+        "prediction_excerpt": "[\"FOOD#QUALITY|negative\",\"FOOD#TASTE|negative\"]"
+      }
+    ],
+    "generation_seconds": 1088.13,
+    "evaluation_protocol": "set-based exact CATEGORY|polarity tuple micro-F1; invalid output -> empty list"
+  },
+  "derived_acd_metrics": {
+    "micro_precision": 0.5749656121045392,
+    "micro_recall": 0.5625841184387618,
+    "micro_f1": 0.5687074829931973,
+    "exact_sentence_accuracy": 0.44970414201183434,
+    "tp": 418,
+    "fp": 309,
+    "fn": 325,
+    "sentences": 676,
+    "note": "ACD derived from ACSA predictions, not a separately fine-tuned ACD model"
+  },
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.21.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "commit_before_training": "f9fdc9c7989078dc8dbe69fbdbcbe650a12ec51c",
+  "checkpoint_local_only": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p04_fehle\\rest16_qwen05b_lora_acsa_50shot_5epochs_seed42\\best_lora_adapter"
+}
