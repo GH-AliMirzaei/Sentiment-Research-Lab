@@ -1,0 +1,442 @@
+{
+  "paper": "Liu et al. (2025) EKMG, DOI 10.1007/s11063-025-11737-x",
+  "experiment_scope": "independent MASC transfer; NOT full EKMG or JMABSA",
+  "official_reference_twitter15_masc": {
+    "accuracy": 0.803,
+    "f1_as_reported": 0.765
+  },
+  "references_not_directly_comparable": [
+    "full EKMG uses joint training, BART, AMR, Faster R-CNN, ResNet-101"
+  ],
+  "created_utc": "2026-12-04T19:35:38.524497+00:00",
+  "dataset_audit": {
+    "source": "https://github.com/CopotronicRifat/TwitterDataMABSA",
+    "source_commit": "7bac3a58e5d411baa86cd89b1390a063f82ffb98",
+    "split_policy": "original train/dev/test; no test selection",
+    "dataset": "twitter2015",
+    "split": {
+      "train": {
+        "sha256": "ae0877588f155de80fc8858513e881562795fe644b59c808d31af3ded06f31fd",
+        "rows": 3179,
+        "label_counts": {
+          "negative": 368,
+          "neutral": 1883,
+          "positive": 928
+        },
+        "relative_path": "twitter2015\\train.tsv"
+      },
+      "dev": {
+        "sha256": "cb0321455406ff7d41e191724d8f8b5507695fc6b9e35e117ab006f962a2aebe",
+        "rows": 1122,
+        "label_counts": {
+          "negative": 149,
+          "neutral": 670,
+          "positive": 303
+        },
+        "relative_path": "twitter2015\\dev.tsv"
+      },
+      "test": {
+        "sha256": "60ffbf389c6adf12425af5199821890b17a15e4544a8557a6f5f34051ec62f2a",
+        "rows": 1037,
+        "label_counts": {
+          "negative": 113,
+          "neutral": 607,
+          "positive": 317
+        },
+        "relative_path": "twitter2015\\test.tsv"
+      }
+    },
+    "cross_split_overlap": {
+      "train_dev": 0,
+      "train_test": 0,
+      "dev_test": 0
+    },
+    "image_files_found": 3502,
+    "target_task": "gold-aspect sentiment classification (MASC) only",
+    "label_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ]
+  },
+  "text_model": "google-bert/bert-base-uncased",
+  "vision": "ResNet18 ImageNet1K frozen stem/layer1-3; trainable layer4; spatial 7x7 and global features",
+  "tag_knowledge": "pretrained ResNet18 ImageNet top-5 category labels semantically embedded by pretrained BERT; not AMR",
+  "optimization": {
+    "epochs_per_model": 5,
+    "micro_batch": 4,
+    "gradient_accumulation": 2,
+    "max_text_tokens": 96,
+    "seed": 42,
+    "text_lr": 2e-05,
+    "vision_lr": 1e-05,
+    "fusion_lr": 0.0003,
+    "checkpoint_selector": "development Macro-F1; test evaluated after selection"
+  },
+  "experiments": {
+    "text_only": {
+      "variant": "text_only",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.7807254586767101,
+          "validation_accuracy": 0.6711229946524064,
+          "validation_macro_f1": 0.5569307006502079
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5208969365922534,
+          "validation_accuracy": 0.732620320855615,
+          "validation_macro_f1": 0.6621961736957108
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3103559806915117,
+          "validation_accuracy": 0.7183600713012478,
+          "validation_macro_f1": 0.663903019167372
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.17757729311649756,
+          "validation_accuracy": 0.6934046345811051,
+          "validation_macro_f1": 0.6622359381514311
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.09095744991035468,
+          "validation_accuracy": 0.7406417112299465,
+          "validation_macro_f1": 0.6740859424300875
+        }
+      ],
+      "best_epoch": 5,
+      "best_validation_macro_f1": 0.6740859424300875,
+      "test": {
+        "clean": {
+          "accuracy": 0.7647058823529411,
+          "macro_f1": 0.7138389149567539,
+          "micro_f1": 0.7647058823529411,
+          "per_class": {
+            "negative": {
+              "precision": 0.6388888888888888,
+              "recall": 0.6106194690265486,
+              "f1-score": 0.6244343891402715,
+              "support": 113.0
+            },
+            "neutral": {
+              "precision": 0.7878787878787878,
+              "recall": 0.85667215815486,
+              "f1-score": 0.8208366219415943,
+              "support": 607.0
+            },
+            "positive": {
+              "precision": 0.758364312267658,
+              "recall": 0.6435331230283912,
+              "f1-score": 0.6962457337883959,
+              "support": 317.0
+            },
+            "accuracy": 0.7647058823529411,
+            "macro avg": {
+              "precision": 0.7283773296784449,
+              "recall": 0.7036082500699332,
+              "f1-score": 0.7138389149567539,
+              "support": 1037.0
+            },
+            "weighted avg": {
+              "precision": 0.7626213651646251,
+              "recall": 0.7647058823529411,
+              "f1-score": 0.7613489036666538,
+              "support": 1037.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              69,
+              35,
+              9
+            ],
+            [
+              31,
+              520,
+              56
+            ],
+            [
+              8,
+              105,
+              204
+            ]
+          ],
+          "samples": 1037
+        }
+      },
+      "checkpoint_local": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p10_ekmg\\twitter2015_ekmgtransfer_5epochs_seed42\\text_only_best_model.pt"
+    },
+    "multimodal": {
+      "variant": "multimodal",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8006883501725377,
+          "validation_accuracy": 0.7263814616755794,
+          "validation_macro_f1": 0.6320463681175612
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5051573783604416,
+          "validation_accuracy": 0.7192513368983957,
+          "validation_macro_f1": 0.6764231576747465
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.32184365009200766,
+          "validation_accuracy": 0.7486631016042781,
+          "validation_macro_f1": 0.7039891247200686
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1718532547522823,
+          "validation_accuracy": 0.7281639928698752,
+          "validation_macro_f1": 0.686005692579847
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.08835200986806808,
+          "validation_accuracy": 0.7638146167557932,
+          "validation_macro_f1": 0.7086383625724532
+        }
+      ],
+      "best_epoch": 5,
+      "best_validation_macro_f1": 0.7086383625724532,
+      "test": {
+        "clean": {
+          "accuracy": 0.7704918032786885,
+          "macro_f1": 0.7256105645288576,
+          "micro_f1": 0.7704918032786885,
+          "per_class": {
+            "negative": {
+              "precision": 0.6293103448275862,
+              "recall": 0.6460176991150443,
+              "f1-score": 0.6375545851528385,
+              "support": 113.0
+            },
+            "neutral": {
+              "precision": 0.799373040752351,
+              "recall": 0.8401976935749588,
+              "f1-score": 0.8192771084337349,
+              "support": 607.0
+            },
+            "positive": {
+              "precision": 0.7632508833922261,
+              "recall": 0.6813880126182965,
+              "f1-score": 0.72,
+              "support": 317.0
+            },
+            "accuracy": 0.7704918032786885,
+            "macro avg": {
+              "precision": 0.7306447563240545,
+              "recall": 0.7225344684360998,
+              "f1-score": 0.7256105645288576,
+              "support": 1037.0
+            },
+            "weighted avg": {
+              "precision": 0.7697994549060078,
+              "recall": 0.7704918032786885,
+              "f1-score": 0.7691271677353402,
+              "support": 1037.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              73,
+              34,
+              6
+            ],
+            [
+              36,
+              510,
+              61
+            ],
+            [
+              7,
+              94,
+              216
+            ]
+          ],
+          "samples": 1037
+        },
+        "no_image": {
+          "accuracy": 0.7647058823529411,
+          "macro_f1": 0.7190049630111384,
+          "micro_f1": 0.7647058823529411,
+          "per_class": {
+            "negative": {
+              "precision": 0.5952380952380952,
+              "recall": 0.6637168141592921,
+              "f1-score": 0.6276150627615062,
+              "support": 113.0
+            },
+            "neutral": {
+              "precision": 0.8003169572107766,
+              "recall": 0.8319604612850082,
+              "f1-score": 0.815831987075929,
+              "support": 607.0
+            },
+            "positive": {
+              "precision": 0.7607142857142857,
+              "recall": 0.6719242902208202,
+              "f1-score": 0.7135678391959799,
+              "support": 317.0
+            },
+            "accuracy": 0.7647058823529411,
+            "macro avg": {
+              "precision": 0.7187564460543858,
+              "recall": 0.7225338552217068,
+              "f1-score": 0.7190049630111384,
+              "support": 1037.0
+            },
+            "weighted avg": {
+              "precision": 0.7658637669819429,
+              "recall": 0.7647058823529411,
+              "f1-score": 0.7640612567717113,
+              "support": 1037.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              75,
+              32,
+              6
+            ],
+            [
+              41,
+              505,
+              61
+            ],
+            [
+              10,
+              94,
+              213
+            ]
+          ],
+          "samples": 1037
+        },
+        "no_tags": {
+          "accuracy": 0.7685631629701061,
+          "macro_f1": 0.7233492873917887,
+          "micro_f1": 0.7685631629701061,
+          "per_class": {
+            "negative": {
+              "precision": 0.6186440677966102,
+              "recall": 0.6460176991150443,
+              "f1-score": 0.6320346320346321,
+              "support": 113.0
+            },
+            "neutral": {
+              "precision": 0.7996845425867508,
+              "recall": 0.8352553542009885,
+              "f1-score": 0.8170829975825947,
+              "support": 607.0
+            },
+            "positive": {
+              "precision": 0.7614035087719299,
+              "recall": 0.6845425867507886,
+              "f1-score": 0.7209302325581395,
+              "support": 317.0
+            },
+            "accuracy": 0.7685631629701061,
+            "macro avg": {
+              "precision": 0.7265773730517636,
+              "recall": 0.7219385466889404,
+              "f1-score": 0.7233492873917887,
+              "support": 1037.0
+            },
+            "weighted avg": {
+              "precision": 0.7682547823451076,
+              "recall": 0.7685631629701061,
+              "f1-score": 0.7675257248538849,
+              "support": 1037.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              73,
+              34,
+              6
+            ],
+            [
+              38,
+              507,
+              62
+            ],
+            [
+              7,
+              93,
+              217
+            ]
+          ],
+          "samples": 1037
+        },
+        "shuffled_image": {
+          "accuracy": 0.7695274831243973,
+          "macro_f1": 0.7251082239723616,
+          "micro_f1": 0.7695274831243973,
+          "per_class": {
+            "negative": {
+              "precision": 0.6293103448275862,
+              "recall": 0.6460176991150443,
+              "f1-score": 0.6375545851528385,
+              "support": 113.0
+            },
+            "neutral": {
+              "precision": 0.8,
+              "recall": 0.8369028006589786,
+              "f1-score": 0.8180354267310789,
+              "support": 607.0
+            },
+            "positive": {
+              "precision": 0.7587412587412588,
+              "recall": 0.6845425867507886,
+              "f1-score": 0.7197346600331676,
+              "support": 317.0
+            },
+            "accuracy": 0.7695274831243973,
+            "macro avg": {
+              "precision": 0.7293505345229483,
+              "recall": 0.7224876955082705,
+              "f1-score": 0.7251082239723616,
+              "support": 1037.0
+            },
+            "weighted avg": {
+              "precision": 0.7687878958404014,
+              "recall": 0.7695274831243973,
+              "f1-score": 0.7683192472310026,
+              "support": 1037.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              73,
+              34,
+              6
+            ],
+            [
+              36,
+              508,
+              63
+            ],
+            [
+              7,
+              93,
+              217
+            ]
+          ],
+          "samples": 1037
+        }
+      },
+      "checkpoint_local": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p10_ekmg\\twitter2015_ekmgtransfer_5epochs_seed42\\multimodal_best_model.pt"
+    }
+  },
+  "test_delta_multimodal_minus_text": {
+    "accuracy": 0.005785920925747368,
+    "macro_f1": 0.011771649572103748
+  }
+}
