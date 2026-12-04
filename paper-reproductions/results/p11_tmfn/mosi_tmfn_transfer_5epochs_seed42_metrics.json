@@ -1,0 +1,237 @@
+{
+  "paper": "Fu et al. (2025) TMFN",
+  "doi": "10.1007/s40747-024-01724-5",
+  "experiment_scope": "Independent TMFN-inspired transfer baseline; not author-code reproduction",
+  "dataset": "CMU-MOSI, original Self-MM aligned_50.pkl",
+  "settings": {
+    "seed": 42,
+    "epochs": 5,
+    "batch_size": 32,
+    "hidden": 64,
+    "learning_rate": 0.0008,
+    "contrastive_weight": 0.05,
+    "selection": "validation MAE"
+  },
+  "source_audit": {
+    "source": "https://github.com/thuiar/Self-MM",
+    "source_feature_file": "MOSI/aligned_50.pkl",
+    "sha1": "5c62b896619a334a7104c8bef05d82b05272c71c",
+    "reference_sha1": "5c62b896619a334a7104c8bef05d82b05272c71c",
+    "matches_reference_sha1": true,
+    "feature_dimensions": {
+      "text": 768,
+      "audio": 5,
+      "vision": 20
+    },
+    "splits": {
+      "train": {
+        "rows": 1284,
+        "label_min": -3.0,
+        "label_max": 3.0,
+        "feature_lengths": {
+          "text": 50,
+          "audio": 50,
+          "vision": 50
+        }
+      },
+      "valid": {
+        "rows": 229,
+        "label_min": -3.0,
+        "label_max": 3.0,
+        "feature_lengths": {
+          "text": 50,
+          "audio": 50,
+          "vision": 50
+        }
+      },
+      "test": {
+        "rows": 686,
+        "label_min": -3.0,
+        "label_max": 3.0,
+        "feature_lengths": {
+          "text": 50,
+          "audio": 50,
+          "vision": 50
+        }
+      }
+    }
+  },
+  "experiments": {
+    "text_only": {
+      "best_epoch": 5,
+      "validation_best_mae": 0.9183539158042406,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6706599619512151,
+          "val_mae": 1.0027253073599498,
+          "val_corr": 0.6556200646439,
+          "val_acc2_nonnegative": 0.777292576419214
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4527286574607942,
+          "val_mae": 0.9585293131803191,
+          "val_corr": 0.6923167244514001,
+          "val_acc2_nonnegative": 0.7860262008733624
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.39227981938094625,
+          "val_mae": 0.9628272584403609,
+          "val_corr": 0.7022023833375389,
+          "val_acc2_nonnegative": 0.7860262008733624
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3679876538311563,
+          "val_mae": 0.9192481933641512,
+          "val_corr": 0.7120719845009942,
+          "val_acc2_nonnegative": 0.7903930131004366
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.322661800718889,
+          "val_mae": 0.9183539158042406,
+          "val_corr": 0.7024802105579159,
+          "val_acc2_nonnegative": 0.7903930131004366
+        }
+      ],
+      "test": {
+        "mae": 0.9500380780399538,
+        "pearson_corr": 0.6693501104366799,
+        "acc2_negative_nonnegative": {
+          "accuracy": 0.7696793002915452,
+          "f1_weighted": 0.7702847607576419,
+          "f1_macro": 0.7687278624162506
+        },
+        "acc2_negative_positive_exclude_zeros": {
+          "accuracy": 0.7759146341463414,
+          "f1_weighted": 0.7772059576866305,
+          "f1_macro": 0.7738286499658744
+        },
+        "sample_count": 686
+      },
+      "checkpoint": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p11_tmfn\\mosi_tmfn_transfer_5epochs_seed42\\best_text_only.pt"
+    },
+    "multimodal": {
+      "best_epoch": 3,
+      "validation_best_mae": 0.942540883672257,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9109102204078581,
+          "val_mae": 1.0639854358335323,
+          "val_corr": 0.6209627931472077,
+          "val_acc2_nonnegative": 0.7467248908296943
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6056085119887096,
+          "val_mae": 0.9955421043254891,
+          "val_corr": 0.6697523774513097,
+          "val_acc2_nonnegative": 0.777292576419214
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5038701648392329,
+          "val_mae": 0.942540883672257,
+          "val_corr": 0.6816430868164547,
+          "val_acc2_nonnegative": 0.7641921397379913
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.44546986207729433,
+          "val_mae": 0.9466187297508901,
+          "val_corr": 0.7017223832452857,
+          "val_acc2_nonnegative": 0.777292576419214
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4046199074605616,
+          "val_mae": 1.0551262473602125,
+          "val_corr": 0.647231442208129,
+          "val_acc2_nonnegative": 0.7205240174672489
+        }
+      ],
+      "test": {
+        "mae": 0.9536661460796105,
+        "pearson_corr": 0.6865996162892956,
+        "acc2_negative_nonnegative": {
+          "accuracy": 0.7784256559766763,
+          "f1_weighted": 0.77828074267565,
+          "f1_macro": 0.7756723032571748
+        },
+        "acc2_negative_positive_exclude_zeros": {
+          "accuracy": 0.7926829268292683,
+          "f1_weighted": 0.7932132047757825,
+          "f1_macro": 0.7887058422304114
+        },
+        "sample_count": 686
+      },
+      "checkpoint": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p11_tmfn\\mosi_tmfn_transfer_5epochs_seed42\\best_multimodal.pt",
+      "ablations": {
+        "no_audio": {
+          "mae": 0.9870283452148411,
+          "pearson_corr": 0.6794370593269295,
+          "acc2_negative_nonnegative": {
+            "accuracy": 0.7755102040816326,
+            "f1_weighted": 0.7760091854443298,
+            "f1_macro": 0.77421285253862
+          },
+          "acc2_negative_positive_exclude_zeros": {
+            "accuracy": 0.788109756097561,
+            "f1_weighted": 0.789276566294536,
+            "f1_macro": 0.7858761480062089
+          },
+          "sample_count": 686
+        },
+        "no_vision": {
+          "mae": 0.9048696529919841,
+          "pearson_corr": 0.6872688731212906,
+          "acc2_negative_nonnegative": {
+            "accuracy": 0.7944606413994169,
+            "f1_weighted": 0.7919420316682326,
+            "f1_macro": 0.7880837359098228
+          },
+          "acc2_negative_positive_exclude_zeros": {
+            "accuracy": 0.8109756097560976,
+            "f1_weighted": 0.8091627862359143,
+            "f1_macro": 0.8029991862672918
+          },
+          "sample_count": 686
+        },
+        "shuffled_audio": {
+          "mae": 0.9512498345765361,
+          "pearson_corr": 0.6846441727677852,
+          "acc2_negative_nonnegative": {
+            "accuracy": 0.7784256559766763,
+            "f1_weighted": 0.7781201652353193,
+            "f1_macro": 0.775370748563107
+          },
+          "acc2_negative_positive_exclude_zeros": {
+            "accuracy": 0.7926829268292683,
+            "f1_weighted": 0.7930528021294447,
+            "f1_macro": 0.7883368920521945
+          },
+          "sample_count": 686
+        },
+        "shuffled_vision": {
+          "mae": 0.9617349002727528,
+          "pearson_corr": 0.6791059060388648,
+          "acc2_negative_nonnegative": {
+            "accuracy": 0.7696793002915452,
+            "f1_weighted": 0.7696060128311976,
+            "f1_macro": 0.766967664258686
+          },
+          "acc2_negative_positive_exclude_zeros": {
+            "accuracy": 0.7835365853658537,
+            "f1_weighted": 0.7841676501442433,
+            "f1_macro": 0.7795698924731183
+          },
+          "sample_count": 686
+        }
+      }
+    }
+  }
+}
