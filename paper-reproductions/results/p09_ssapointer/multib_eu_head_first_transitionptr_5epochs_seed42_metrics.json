@@ -1,0 +1,106 @@
+{
+  "experiment": "P09 independent transition-pointer dependency arc baseline",
+  "not_official_reproduction": true,
+  "not_sentiment_graph_sf1": true,
+  "data_audit": {
+    "paper": "Fernández-González (2026) Structured sentiment analysis as transition-based dependency graph parsing",
+    "doi": "10.1007/s10462-025-11463-9",
+    "author_official_code": "https://github.com/danifg/SSAPointer",
+    "intermediate_data_source": "https://github.com/jerbarnes/sentiment_graphs",
+    "intermediate_source_commit": "e73628aa193945661a5852b3b05d22612129573a",
+    "experiment": "P09 independent transition-pointer dependency-arc BASELINE; NOT official SSAPointer",
+    "metric_scope": "CoNLL-U dependency labeled/unlabeled arc F1; NOT sentiment graph SF1",
+    "dataset": "multib_eu",
+    "encoding": "head-first",
+    "splits": {
+      "train": {
+        "sentences": 1064,
+        "edges": 11184,
+        "path": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\raw\\p09_ssa_barnes_source\\data\\sent_graphs\\eu\\head_first\\train.conllu",
+        "sha256": "45990c2fc52d0801030769bf02f1ed611a80bacffe691d571fc83430d7949076",
+        "max_tokens": 71
+      },
+      "dev": {
+        "sentences": 152,
+        "edges": 1627,
+        "path": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\raw\\p09_ssa_barnes_source\\data\\sent_graphs\\eu\\head_first\\dev.conllu",
+        "sha256": "4b430eb7fc9dbe06b8b21fc15d084742922311f1f00bd82f44e00b3a0cc75364",
+        "max_tokens": 38
+      },
+      "test": {
+        "sentences": 305,
+        "edges": 3273,
+        "path": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\raw\\p09_ssa_barnes_source\\data\\sent_graphs\\eu\\head_first\\test.conllu",
+        "sha256": "aa6a6313e2595a9a10696feed7748b8582c5da6151f6a89b196c9c19ff2af2f1",
+        "max_tokens": 50
+      }
+    }
+  },
+  "hparams": {
+    "mode": "train",
+    "dataset": "multib_eu",
+    "encoding": "head-first",
+    "epochs": 5,
+    "batch_size": 16,
+    "embedding_dim": 96,
+    "hidden": 96,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "seed": 42,
+    "allow_cpu": false
+  },
+  "selected_epoch": 5,
+  "validation_history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.8522032072295005,
+      "validation_labeled_arc_f1": 0.1570614312856238,
+      "validation_unlabeled_arc_f1": 0.2900569981000633
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.9707863099539458,
+      "validation_labeled_arc_f1": 0.2648567119155355,
+      "validation_unlabeled_arc_f1": 0.38250377073906483
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.7025676663242169,
+      "validation_labeled_arc_f1": 0.275997383911053,
+      "validation_unlabeled_arc_f1": 0.37998691955526487
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.5411019485388229,
+      "validation_labeled_arc_f1": 0.306803594351733,
+      "validation_unlabeled_arc_f1": 0.41206675224646977
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.4255156312415849,
+      "validation_labeled_arc_f1": 0.34467265725288826,
+      "validation_unlabeled_arc_f1": 0.45442875481386397
+    }
+  ],
+  "test": {
+    "unlabeled_arc": {
+      "precision": 0.48403361344537815,
+      "recall": 0.4399633363886343,
+      "f1": 0.46094750320102434,
+      "tp": 1440,
+      "predicted": 2975,
+      "gold": 3273
+    },
+    "labeled_arc": {
+      "precision": 0.36067226890756304,
+      "recall": 0.3278337916284754,
+      "f1": 0.34346991037131885,
+      "tp": 1073,
+      "predicted": 2975,
+      "gold": 3273
+    },
+    "metric_warning": "These are dependency arc scores, NOT Sentiment Graph F1 (SF1)."
+  },
+  "elapsed_seconds": 22.888590299990028,
+  "checkpoints_local_only": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p09_ssapointer\\multib_eu_head_first_transitionptr_5epochs_seed42"
+}
