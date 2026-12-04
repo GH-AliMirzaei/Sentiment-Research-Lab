@@ -1,0 +1,180 @@
+{
+  "study": "P12 exploratory transfer implementation, not exact paper reproduction",
+  "paper_doi": "10.1038/s41598-025-03559-7",
+  "dataset": "UMSAB / cardiffnlp/tweet_sentiment_multilingual",
+  "source_language": "english",
+  "source_training_rows": 96,
+  "source_validation_rows": 324,
+  "test_languages": [
+    "arabic",
+    "english",
+    "french",
+    "german",
+    "hindi",
+    "italian",
+    "portuguese",
+    "spanish"
+  ],
+  "method": "prefix",
+  "model": "xlm-roberta-base",
+  "verbalizer_token_ids": null,
+  "k_per_class": 32,
+  "seed": 42,
+  "best_epoch": 5,
+  "selection": "best source validation macro-F1 only; each test split evaluated once at end",
+  "training": {
+    "epochs": 5,
+    "batch_size": 4,
+    "gradient_accumulation": 4,
+    "learning_rate": 2e-05,
+    "max_length": 96
+  },
+  "validation_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.120540554324786,
+      "val_accuracy": 0.3333333333333333,
+      "val_macro_f1": 0.16666666666666666
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0902169992526372,
+      "val_accuracy": 0.44135802469135804,
+      "val_macro_f1": 0.35182558961325866
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.0952591001987457,
+      "val_accuracy": 0.3611111111111111,
+      "val_macro_f1": 0.24757593414309834
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.0014673272768657,
+      "val_accuracy": 0.5216049382716049,
+      "val_macro_f1": 0.5183331537979708
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.9316097522775332,
+      "val_accuracy": 0.5648148148148148,
+      "val_macro_f1": 0.5425441786997851
+    }
+  ],
+  "test": {
+    "arabic": {
+      "accuracy": 0.5218390804597701,
+      "macro_f1": 0.4466671083819557,
+      "per_class_f1": {
+        "negative": 0.5795148247978437,
+        "neutral": 0.09876543209876543,
+        "positive": 0.6617210682492581
+      },
+      "samples": 870
+    },
+    "english": {
+      "accuracy": 0.5988505747126437,
+      "macro_f1": 0.5538772885030373,
+      "per_class_f1": {
+        "negative": 0.6817538896746818,
+        "neutral": 0.27692307692307694,
+        "positive": 0.702954898911353
+      },
+      "samples": 870
+    },
+    "french": {
+      "accuracy": 0.42873563218390803,
+      "macro_f1": 0.3404807393534271,
+      "per_class_f1": {
+        "negative": 0.5717321997874601,
+        "neutral": 0.07166123778501629,
+        "positive": 0.3780487804878049
+      },
+      "samples": 870
+    },
+    "german": {
+      "accuracy": 0.47701149425287354,
+      "macro_f1": 0.4235758333662789,
+      "per_class_f1": {
+        "negative": 0.4709784411276949,
+        "neutral": 0.2,
+        "positive": 0.5997490589711418
+      },
+      "samples": 870
+    },
+    "hindi": {
+      "accuracy": 0.42528735632183906,
+      "macro_f1": 0.34785587490688297,
+      "per_class_f1": {
+        "negative": 0.5372781065088758,
+        "neutral": 0.046052631578947366,
+        "positive": 0.4602368866328257
+      },
+      "samples": 870
+    },
+    "italian": {
+      "accuracy": 0.5172413793103449,
+      "macro_f1": 0.44894726899074877,
+      "per_class_f1": {
+        "negative": 0.6248175182481752,
+        "neutral": 0.14556962025316456,
+        "positive": 0.5764546684709067
+      },
+      "samples": 870
+    },
+    "portuguese": {
+      "accuracy": 0.4459770114942529,
+      "macro_f1": 0.36740287721101067,
+      "per_class_f1": {
+        "negative": 0.4271047227926078,
+        "neutral": 0.09937888198757763,
+        "positive": 0.5757250268528464
+      },
+      "samples": 870
+    },
+    "spanish": {
+      "accuracy": 0.4666666666666667,
+      "macro_f1": 0.371207532367706,
+      "per_class_f1": {
+        "negative": 0.5088967971530249,
+        "neutral": 0.013559322033898305,
+        "positive": 0.5911664779161948
+      },
+      "samples": 870
+    }
+  },
+  "source_dataset_hashes": {
+    "train": {
+      "rows": 1839,
+      "labels": {
+        "0": 613,
+        "1": 613,
+        "2": 613
+      },
+      "sha256": "96596c722cb8074ca0c8df1243a248fe265c49c1aa50ba79c14b24dd23303111"
+    },
+    "validation": {
+      "rows": 324,
+      "labels": {
+        "0": 108,
+        "1": 108,
+        "2": 108
+      },
+      "sha256": "dbb766902afc20d3d8cb7655a9c293484ec7ff9244811e4a4598b97f8a2522b7"
+    },
+    "test": {
+      "rows": 870,
+      "labels": {
+        "0": 290,
+        "1": 290,
+        "2": 290
+      },
+      "sha256": "cc0aecebfa381614cc14dfe13684f94558e4a28446a52c3acc2eb674694f7785"
+    },
+    "overlap_unique_text": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    }
+  }
+}
