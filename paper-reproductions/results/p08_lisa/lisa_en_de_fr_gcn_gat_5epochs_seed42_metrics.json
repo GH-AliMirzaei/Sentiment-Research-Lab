@@ -1,0 +1,491 @@
+{
+  "experiment": "P08_LISA_PAPER_ALIGNED_STUDY",
+  "official_reproduction": false,
+  "paper": "Zaki et al. (2026), LISA, Complex & Intelligent Systems 12:45",
+  "doi": "10.1007/s40747-025-02145-8",
+  "source_commit": "f675c94a1134e09cf49bb480f70058340522c050",
+  "configuration": {
+    "epochs": 5,
+    "word2vec_epochs": 10,
+    "batch_size": 32,
+    "max_tokens": 64,
+    "word_dim": 100,
+    "hidden": 128,
+    "lr": 0.001,
+    "seed": 42,
+    "languages": [
+      "en",
+      "de",
+      "fr"
+    ],
+    "models": [
+      "gcn",
+      "gat"
+    ]
+  },
+  "audit": {
+    "experiment": "P08_LISA_PAPER_ALIGNED_5EPOCH_STUDY",
+    "paper": "Zaki et al. (2026), LISA, Complex & Intelligent Systems 12:45",
+    "doi": "10.1007/s40747-025-02145-8",
+    "official_source": "https://github.com/mabdelrahem202/LISA",
+    "source_commit": "f675c94a1134e09cf49bb480f70058340522c050",
+    "original_data": "Authors processed train/test records for English, German and French",
+    "not_exact_reproduction": true,
+    "changes_from_authors": [
+      "Fresh train-only per-language Word2Vec rather than authors external pretrained embeddings",
+      "Local pure-PyTorch sentence-graph GCN/GAT rather than authors PyTorch Geometric scripts",
+      "Stratified validation created only from original training split",
+      "5 supervised epochs by default; authors also report 50-200 epochs",
+      "Language-specific models only; no cross-lingual alignment or transfer claim",
+      "Sentence adjacency between successive token occurrences; no SRL/SENNA or FRED RDF"
+    ],
+    "languages": {
+      "en": {
+        "train_rows": 2000,
+        "test_rows": 2000,
+        "train_label_counts": {
+          "negative": 1000,
+          "positive": 1000
+        },
+        "test_label_counts": {
+          "negative": 1000,
+          "positive": 1000
+        },
+        "sha256_train": "95fc91ac8a795dd60d1bd857d4331ca0beeaf57c1f1e2bced90d063d1bafbb2e",
+        "sha256_test": "61a6ca2bd394e6979150d6eb3d5e6c111d35004832a13d5d9a54dc55c9c16f79",
+        "train_path": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\raw\\p08_lisa_source\\train.processed",
+        "test_path": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\raw\\p08_lisa_source\\test.processed"
+      },
+      "de": {
+        "train_rows": 2000,
+        "test_rows": 2000,
+        "train_label_counts": {
+          "negative": 1000,
+          "positive": 1000
+        },
+        "test_label_counts": {
+          "negative": 1000,
+          "positive": 1000
+        },
+        "sha256_train": "1c8d4b2fa3432d69d1d2af51740f32c017820588449642d3e1dec058e99583fd",
+        "sha256_test": "be3e6e4d31af3659cf4e261f96637f89d5733724209e834dce107543372ea74a",
+        "train_path": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\raw\\p08_lisa_source\\de_train.processed",
+        "test_path": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\raw\\p08_lisa_source\\de_test.processed"
+      },
+      "fr": {
+        "train_rows": 2000,
+        "test_rows": 2000,
+        "train_label_counts": {
+          "negative": 1000,
+          "positive": 1000
+        },
+        "test_label_counts": {
+          "negative": 1000,
+          "positive": 1000
+        },
+        "sha256_train": "08920be5697f0564bb2eb1ec72fe6a30b4a1ab529907bfa016517b3be0b4d9b4",
+        "sha256_test": "e2dd8e7d115689e124f726de869534b0f0857c579d82971409319a4df82fb5c9",
+        "train_path": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\raw\\p08_lisa_source\\fr_train.processed",
+        "test_path": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\raw\\p08_lisa_source\\fr_test.processed"
+      }
+    }
+  },
+  "runs": {
+    "en_gcn": {
+      "language": "en",
+      "model": "gcn",
+      "best_epoch": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6923719017645892,
+          "validation_accuracy": 0.5966666666666667,
+          "validation_macro_f1": 0.5933729878684006
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6758370657528148,
+          "validation_accuracy": 0.5533333333333333,
+          "validation_macro_f1": 0.4539230602043034
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6515051221847534,
+          "validation_accuracy": 0.6233333333333333,
+          "validation_macro_f1": 0.6223893065998329
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6236720618079691,
+          "validation_accuracy": 0.5666666666666667,
+          "validation_macro_f1": 0.5100256294286145
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.609538196816164,
+          "validation_accuracy": 0.6166666666666667,
+          "validation_macro_f1": 0.6001344475480708
+        }
+      ],
+      "test": {
+        "accuracy": 0.6465,
+        "macro_f1": 0.6461262208207419,
+        "per_class": {
+          "negative": {
+            "precision": 0.6375586854460094,
+            "recall": 0.679,
+            "f1": 0.6576271186440678,
+            "support": 1000
+          },
+          "positive": {
+            "precision": 0.6566844919786097,
+            "recall": 0.614,
+            "f1": 0.634625322997416,
+            "support": 1000
+          }
+        },
+        "confusion_matrix_true_rows_pred_cols": [
+          [
+            679,
+            321
+          ],
+          [
+            386,
+            614
+          ]
+        ]
+      },
+      "checkpoint_local_only": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p08_lisa\\lisa_en_de_fr_gcn_gat_5epochs_seed42\\en_gcn_best.pt"
+    },
+    "en_gat": {
+      "language": "en",
+      "model": "gat",
+      "best_epoch": 5,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6954174525597516,
+          "validation_accuracy": 0.5666666666666667,
+          "validation_macro_f1": 0.5048499314407597
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6785521714827594,
+          "validation_accuracy": 0.5866666666666667,
+          "validation_macro_f1": 0.5197273290642429
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6678610173393699,
+          "validation_accuracy": 0.6233333333333333,
+          "validation_macro_f1": 0.5982222222222222
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6398409323131337,
+          "validation_accuracy": 0.6033333333333334,
+          "validation_macro_f1": 0.5503268632464637
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6253406300264246,
+          "validation_accuracy": 0.6466666666666666,
+          "validation_macro_f1": 0.6373836891078271
+        }
+      ],
+      "test": {
+        "accuracy": 0.639,
+        "macro_f1": 0.626632577497011,
+        "per_class": {
+          "negative": {
+            "precision": 0.7185534591194969,
+            "recall": 0.457,
+            "f1": 0.558679706601467,
+            "support": 1000
+          },
+          "positive": {
+            "precision": 0.6019061583577713,
+            "recall": 0.821,
+            "f1": 0.694585448392555,
+            "support": 1000
+          }
+        },
+        "confusion_matrix_true_rows_pred_cols": [
+          [
+            457,
+            543
+          ],
+          [
+            179,
+            821
+          ]
+        ]
+      },
+      "checkpoint_local_only": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p08_lisa\\lisa_en_de_fr_gcn_gat_5epochs_seed42\\en_gat_best.pt"
+    },
+    "de_gcn": {
+      "language": "de",
+      "model": "gcn",
+      "best_epoch": 1,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6937781087089987,
+          "validation_accuracy": 0.57,
+          "validation_macro_f1": 0.5694211106042568
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.688012497845818,
+          "validation_accuracy": 0.5,
+          "validation_macro_f1": 0.3333333333333333
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6775360822677612,
+          "validation_accuracy": 0.57,
+          "validation_macro_f1": 0.48970846134574564
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6603453863368315,
+          "validation_accuracy": 0.61,
+          "validation_macro_f1": 0.5601448639707265
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6296290145200841,
+          "validation_accuracy": 0.58,
+          "validation_macro_f1": 0.5298273545947559
+        }
+      ],
+      "test": {
+        "accuracy": 0.5605,
+        "macro_f1": 0.5600062169770024,
+        "per_class": {
+          "negative": {
+            "precision": 0.564844587352626,
+            "recall": 0.527,
+            "f1": 0.545266425245732,
+            "support": 1000
+          },
+          "positive": {
+            "precision": 0.5567010309278351,
+            "recall": 0.594,
+            "f1": 0.5747460087082729,
+            "support": 1000
+          }
+        },
+        "confusion_matrix_true_rows_pred_cols": [
+          [
+            527,
+            473
+          ],
+          [
+            406,
+            594
+          ]
+        ]
+      },
+      "checkpoint_local_only": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p08_lisa\\lisa_en_de_fr_gcn_gat_5epochs_seed42\\de_gcn_best.pt"
+    },
+    "de_gat": {
+      "language": "de",
+      "model": "gat",
+      "best_epoch": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.695562034073998,
+          "validation_accuracy": 0.58,
+          "validation_macro_f1": 0.5226308345120226
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6850222532889422,
+          "validation_accuracy": 0.5133333333333333,
+          "validation_macro_f1": 0.36763686763686765
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6727636745396782,
+          "validation_accuracy": 0.66,
+          "validation_macro_f1": 0.6353496353496353
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6493679383221794,
+          "validation_accuracy": 0.6133333333333333,
+          "validation_macro_f1": 0.5627921001055329
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6263229795063243,
+          "validation_accuracy": 0.6033333333333334,
+          "validation_macro_f1": 0.5687103594080338
+        }
+      ],
+      "test": {
+        "accuracy": 0.6305,
+        "macro_f1": 0.6059716358228835,
+        "per_class": {
+          "negative": {
+            "precision": 0.5870580386924616,
+            "recall": 0.88,
+            "f1": 0.704281712685074,
+            "support": 1000
+          },
+          "positive": {
+            "precision": 0.7604790419161677,
+            "recall": 0.381,
+            "f1": 0.5076615589606929,
+            "support": 1000
+          }
+        },
+        "confusion_matrix_true_rows_pred_cols": [
+          [
+            880,
+            120
+          ],
+          [
+            619,
+            381
+          ]
+        ]
+      },
+      "checkpoint_local_only": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p08_lisa\\lisa_en_de_fr_gcn_gat_5epochs_seed42\\de_gat_best.pt"
+    },
+    "fr_gcn": {
+      "language": "fr",
+      "model": "gcn",
+      "best_epoch": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6918943873573752,
+          "validation_accuracy": 0.6466666666666666,
+          "validation_macro_f1": 0.6402714932126696
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6707830305660473,
+          "validation_accuracy": 0.53,
+          "validation_macro_f1": 0.41502675941419703
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6467121612324435,
+          "validation_accuracy": 0.6666666666666666,
+          "validation_macro_f1": 0.6659391563850162
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6213692662295173,
+          "validation_accuracy": 0.63,
+          "validation_macro_f1": 0.610576417069149
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.5982489051538356,
+          "validation_accuracy": 0.6333333333333333,
+          "validation_macro_f1": 0.6122209165687427
+        }
+      ],
+      "test": {
+        "accuracy": 0.677,
+        "macro_f1": 0.6769454037732376,
+        "per_class": {
+          "negative": {
+            "precision": 0.6817248459958932,
+            "recall": 0.664,
+            "f1": 0.6727456940222898,
+            "support": 1000
+          },
+          "positive": {
+            "precision": 0.672514619883041,
+            "recall": 0.69,
+            "f1": 0.6811451135241856,
+            "support": 1000
+          }
+        },
+        "confusion_matrix_true_rows_pred_cols": [
+          [
+            664,
+            336
+          ],
+          [
+            310,
+            690
+          ]
+        ]
+      },
+      "checkpoint_local_only": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p08_lisa\\lisa_en_de_fr_gcn_gat_5epochs_seed42\\fr_gcn_best.pt"
+    },
+    "fr_gat": {
+      "language": "fr",
+      "model": "gat",
+      "best_epoch": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6931115185513216,
+          "validation_accuracy": 0.62,
+          "validation_macro_f1": 0.6198479391756703
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.66647893372704,
+          "validation_accuracy": 0.6166666666666667,
+          "validation_macro_f1": 0.5881039649470505
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6359255915529588,
+          "validation_accuracy": 0.6533333333333333,
+          "validation_macro_f1": 0.6457122093023255
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6165814736310173,
+          "validation_accuracy": 0.63,
+          "validation_macro_f1": 0.603906222121778
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6059420455203337,
+          "validation_accuracy": 0.6266666666666667,
+          "validation_macro_f1": 0.6024797690596754
+        }
+      ],
+      "test": {
+        "accuracy": 0.6615,
+        "macro_f1": 0.6524347153545564,
+        "per_class": {
+          "negative": {
+            "precision": 0.6220710506424793,
+            "recall": 0.823,
+            "f1": 0.7085665088247955,
+            "support": 1000
+          },
+          "positive": {
+            "precision": 0.7385524372230429,
+            "recall": 0.5,
+            "f1": 0.5963029218843172,
+            "support": 1000
+          }
+        },
+        "confusion_matrix_true_rows_pred_cols": [
+          [
+            823,
+            177
+          ],
+          [
+            500,
+            500
+          ]
+        ]
+      },
+      "checkpoint_local_only": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p08_lisa\\lisa_en_de_fr_gcn_gat_5epochs_seed42\\fr_gat_best.pt"
+    }
+  }
+}
