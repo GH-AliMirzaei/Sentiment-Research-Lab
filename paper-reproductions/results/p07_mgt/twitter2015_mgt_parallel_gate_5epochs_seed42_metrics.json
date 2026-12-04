@@ -1,0 +1,405 @@
+{
+  "experiment": "P07_MGT_INSPIRED_TWITTER2015_TRANSFER",
+  "official_reproduction": false,
+  "paper": "Mai et al. 2025, Injecting Multimodal Information Into Pre-Trained Language Model for Multimodal Sentiment Analysis",
+  "doi": "10.1109/TAFFC.2025.3553149",
+  "author_repository": "https://github.com/TmacMai/Multimodal-Gating-Transformer",
+  "scientific_caveat": "Original is T5 text/audio/video regression on CMU-MOSI/MOSEI; this is frozen BERT+ResNet18 text/image gold-aspect classification on Twitter-2015.",
+  "audit": {
+    "paper": "Mai, Zeng, Xiong, Hu (2025), Multimodal Gating Transformer",
+    "doi": "10.1109/TAFFC.2025.3553149",
+    "official_paper_task": "CMU-MOSI/MOSEI text/audio/video sentiment regression",
+    "this_task": "TRANSFER BASELINE: Twitter-2015 gold-aspect text+image 3-way classification",
+    "no_official_reproduction": true,
+    "cached_encoders": "Frozen P05 BERT-base text/aspect CLS and ResNet18 real images",
+    "source": "https://github.com/CopotronicRifat/TwitterDataMABSA",
+    "splits": {
+      "train": {
+        "rows": 3179,
+        "images_unique": 2101,
+        "class_count": {
+          "negative": 368,
+          "neutral": 1883,
+          "positive": 928
+        },
+        "tsv_sha256": "ae0877588f155de80fc8858513e881562795fe644b59c808d31af3ded06f31fd",
+        "feature_file": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\processed\\p05_andf\\twitter2015_train_bert_resnet18_mlen96.pt",
+        "missing_images": 0
+      },
+      "val": {
+        "rows": 1122,
+        "images_unique": 727,
+        "class_count": {
+          "negative": 149,
+          "neutral": 670,
+          "positive": 303
+        },
+        "tsv_sha256": "cb0321455406ff7d41e191724d8f8b5507695fc6b9e35e117ab006f962a2aebe",
+        "feature_file": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\processed\\p05_andf\\twitter2015_val_bert_resnet18_mlen96.pt",
+        "missing_images": 0
+      },
+      "test": {
+        "rows": 1037,
+        "images_unique": 674,
+        "class_count": {
+          "negative": 113,
+          "neutral": 607,
+          "positive": 317
+        },
+        "tsv_sha256": "60ffbf389c6adf12425af5199821890b17a15e4544a8557a6f5f34051ec62f2a",
+        "feature_file": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\data\\processed\\p05_andf\\twitter2015_test_bert_resnet18_mlen96.pt",
+        "missing_images": 0
+      }
+    },
+    "cross_split_duplicate_text_aspect_image": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "cross_split_shared_image_ids": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "data_exclusions": 0,
+    "test_used_for_model_selection": false,
+    "downloads": false
+  },
+  "architecture": {
+    "features": "frozen BERT-base CLS text/aspect + ResNet18 global image vectors from P05",
+    "fusion": "text-aspect self-attention + parallel additive visual injection with learned gate",
+    "loss": "3-class cross-entropy plus weighted within-batch different-image matching BCE and ranking margin",
+    "trained": "projection layers, language transformer, visual gate, additive attention, matching head, classifier",
+    "not_included": "pretrained T5 fine-tuning, audio, frame-level visuals, original MGT algorithm"
+  },
+  "config": {
+    "epochs": 5,
+    "batch_size": 32,
+    "seed": 42,
+    "max_length": 96,
+    "max_missing": 0,
+    "lr": 0.0007,
+    "aux_weight": 0.1,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "torch": "2.11.0+cu128"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_total_loss": 0.9448034344097472,
+      "train_aux_matching_margin_loss": 0.8915635813666275,
+      "validation_accuracy": 0.6497326203208557,
+      "validation_macro_f1": 0.4215446595826567
+    },
+    {
+      "epoch": 2,
+      "train_total_loss": 0.7939552598196068,
+      "train_aux_matching_margin_loss": 0.8556314178254103,
+      "validation_accuracy": 0.6577540106951871,
+      "validation_macro_f1": 0.5038205194513826
+    },
+    {
+      "epoch": 3,
+      "train_total_loss": 0.7405615030931729,
+      "train_aux_matching_margin_loss": 0.8270133775560764,
+      "validation_accuracy": 0.6506238859180036,
+      "validation_macro_f1": 0.5586926204780588
+    },
+    {
+      "epoch": 4,
+      "train_total_loss": 0.6883443549917568,
+      "train_aux_matching_margin_loss": 0.8120061350566256,
+      "validation_accuracy": 0.6631016042780749,
+      "validation_macro_f1": 0.527109900971665
+    },
+    {
+      "epoch": 5,
+      "train_total_loss": 0.6290226772957233,
+      "train_aux_matching_margin_loss": 0.7933096106077148,
+      "validation_accuracy": 0.661319073083779,
+      "validation_macro_f1": 0.5334164267662883
+    }
+  ],
+  "best_validation_epoch": 3,
+  "best_validation_macro_f1": 0.5586926204780588,
+  "test_metrics": {
+    "clean": {
+      "accuracy": 0.6817743490838959,
+      "macro_f1": 0.5759579284043738,
+      "count": 1037,
+      "confusion_matrix": [
+        [
+          33,
+          70,
+          10
+        ],
+        [
+          22,
+          506,
+          79
+        ],
+        [
+          6,
+          143,
+          168
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.5409836065573771,
+          "recall": 0.2920353982300885,
+          "f1-score": 0.3793103448275862,
+          "support": 113.0
+        },
+        "neutral": {
+          "precision": 0.7037552155771906,
+          "recall": 0.8336079077429983,
+          "f1-score": 0.7631975867269984,
+          "support": 607.0
+        },
+        "positive": {
+          "precision": 0.6536964980544747,
+          "recall": 0.5299684542586751,
+          "f1-score": 0.5853658536585366,
+          "support": 317.0
+        },
+        "accuracy": 0.6817743490838959,
+        "macro avg": {
+          "precision": 0.6328117733963475,
+          "recall": 0.5518705867439206,
+          "f1-score": 0.5759579284043738,
+          "support": 1037.0
+        },
+        "weighted avg": {
+          "precision": 0.6707158662291289,
+          "recall": 0.6817743490838959,
+          "f1-score": 0.6670048020429715,
+          "support": 1037.0
+        }
+      }
+    },
+    "no_image": {
+      "accuracy": 0.6750241080038573,
+      "macro_f1": 0.5939396328045456,
+      "count": 1037,
+      "confusion_matrix": [
+        [
+          44,
+          58,
+          11
+        ],
+        [
+          31,
+          480,
+          96
+        ],
+        [
+          11,
+          130,
+          176
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.5116279069767442,
+          "recall": 0.3893805309734513,
+          "f1-score": 0.44221105527638194,
+          "support": 113.0
+        },
+        "neutral": {
+          "precision": 0.718562874251497,
+          "recall": 0.7907742998352554,
+          "f1-score": 0.7529411764705882,
+          "support": 607.0
+        },
+        "positive": {
+          "precision": 0.6219081272084805,
+          "recall": 0.555205047318612,
+          "f1-score": 0.5866666666666667,
+          "support": 317.0
+        },
+        "accuracy": 0.6750241080038573,
+        "macro avg": {
+          "precision": 0.6173663028122406,
+          "recall": 0.5784532927091063,
+          "f1-score": 0.5939396328045456,
+          "support": 1037.0
+        },
+        "weighted avg": {
+          "precision": 0.666467207795679,
+          "recall": 0.6750241080038573,
+          "f1-score": 0.6682531115691528,
+          "support": 1037.0
+        }
+      }
+    },
+    "image_shuffled": {
+      "accuracy": 0.6759884281581485,
+      "macro_f1": 0.5779509788484752,
+      "count": 1037,
+      "confusion_matrix": [
+        [
+          36,
+          68,
+          9
+        ],
+        [
+          22,
+          498,
+          87
+        ],
+        [
+          9,
+          141,
+          167
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.5373134328358209,
+          "recall": 0.3185840707964602,
+          "f1-score": 0.4,
+          "support": 113.0
+        },
+        "neutral": {
+          "precision": 0.7043847241867044,
+          "recall": 0.8204283360790774,
+          "f1-score": 0.7579908675799086,
+          "support": 607.0
+        },
+        "positive": {
+          "precision": 0.6349809885931559,
+          "recall": 0.526813880126183,
+          "f1-score": 0.5758620689655173,
+          "support": 317.0
+        },
+        "accuracy": 0.6759884281581485,
+        "macro avg": {
+          "precision": 0.625559715205227,
+          "recall": 0.5552754290005736,
+          "f1-score": 0.5779509788484752,
+          "support": 1037.0
+        },
+        "weighted avg": {
+          "precision": 0.6649632776044434,
+          "recall": 0.6759884281581485,
+          "f1-score": 0.6633063958371007,
+          "support": 1037.0
+        }
+      }
+    },
+    "no_gate": {
+      "accuracy": 0.6846673095467696,
+      "macro_f1": 0.580668453580882,
+      "count": 1037,
+      "confusion_matrix": [
+        [
+          34,
+          69,
+          10
+        ],
+        [
+          19,
+          511,
+          77
+        ],
+        [
+          6,
+          146,
+          165
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.576271186440678,
+          "recall": 0.3008849557522124,
+          "f1-score": 0.3953488372093023,
+          "support": 113.0
+        },
+        "neutral": {
+          "precision": 0.7038567493112947,
+          "recall": 0.841845140032949,
+          "f1-score": 0.7666916729182296,
+          "support": 607.0
+        },
+        "positive": {
+          "precision": 0.6547619047619048,
+          "recall": 0.5205047318611987,
+          "f1-score": 0.5799648506151143,
+          "support": 317.0
+        },
+        "accuracy": 0.6846673095467696,
+        "macro avg": {
+          "precision": 0.6449632801712925,
+          "recall": 0.5544116092154533,
+          "f1-score": 0.580668453580882,
+          "support": 1037.0
+        },
+        "weighted avg": {
+          "precision": 0.6749462051198422,
+          "recall": 0.6846673095467696,
+          "f1-score": 0.66914669403183,
+          "support": 1037.0
+        }
+      }
+    },
+    "vision_feature_mask30": {
+      "accuracy": 0.6846673095467696,
+      "macro_f1": 0.5872094933070543,
+      "count": 1037,
+      "confusion_matrix": [
+        [
+          37,
+          67,
+          9
+        ],
+        [
+          22,
+          505,
+          80
+        ],
+        [
+          8,
+          141,
+          168
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.5522388059701493,
+          "recall": 0.3274336283185841,
+          "f1-score": 0.4111111111111111,
+          "support": 113.0
+        },
+        "neutral": {
+          "precision": 0.7082748948106592,
+          "recall": 0.8319604612850082,
+          "f1-score": 0.7651515151515151,
+          "support": 607.0
+        },
+        "positive": {
+          "precision": 0.6536964980544747,
+          "recall": 0.5299684542586751,
+          "f1-score": 0.5853658536585366,
+          "support": 317.0
+        },
+        "accuracy": 0.6846673095467696,
+        "macro avg": {
+          "precision": 0.6380700662784277,
+          "recall": 0.5631208479540891,
+          "f1-score": 0.5872094933070543,
+          "support": 1037.0
+        },
+        "weighted avg": {
+          "precision": 0.6745878843856947,
+          "recall": 0.6846673095467696,
+          "f1-score": 0.6716137906097216,
+          "support": 1037.0
+        }
+      }
+    }
+  },
+  "test_protocol": "one held-out Test evaluation after validation checkpoint selection; same weights used for inference ablations",
+  "local_weights_only": "C:\\Users\\Mr.Mirzaie\\source\\repos\\Sentiment-Research-Lab\\paper-reproductions\\runs\\p07_mgt\\twitter2015_mgt_parallel_gate_5epochs_seed42",
+  "completed_utc": "2026-12-04T18:05:59.609138+00:00"
+}
