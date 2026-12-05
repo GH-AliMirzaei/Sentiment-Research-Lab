@@ -1,0 +1,468 @@
+{
+  "paper_doi": "10.1038/s41598-025-96508-3",
+  "is_exact_paper_replication": false,
+  "annotations": 5700,
+  "items": 100,
+  "human_annotators": 33,
+  "llm_models": [
+    "GPT-3.5",
+    "GPT-4",
+    "GPT-4o",
+    "GPT-4o-mini",
+    "Gemini",
+    "Hard Prompt GPT-4o",
+    "Lamma-3.1",
+    "Mixtral"
+  ],
+  "dimensions": {
+    "sentiment": {
+      "n_human_annotations": 825,
+      "n_llm_annotations": 600,
+      "human_ordinal_alpha": 0.8852966636333779,
+      "llm_first_round_ordinal_alpha": 0.9621747842227792,
+      "models": {
+        "GPT-3.5": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.3466666666666667,
+          "human_mean_on_paired_items": 3.187878787878788,
+          "mean_absolute_deviation_from_human_item_mean": 0.2848484848484848,
+          "item_mean_pearson_r": 0.9776263734665543,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9836512261580381,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.2533333333333334,
+          "human_mean_on_paired_items": 3.187878787878788,
+          "mean_absolute_deviation_from_human_item_mean": 0.19878787878787876,
+          "item_mean_pearson_r": 0.9935232244872805,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9691743119266054,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4o": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.16,
+          "human_mean_on_paired_items": 3.187878787878788,
+          "mean_absolute_deviation_from_human_item_mean": 0.2121212121212121,
+          "item_mean_pearson_r": 0.9868532649897939,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9756675279931094,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4o-mini": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.1866666666666665,
+          "human_mean_on_paired_items": 3.187878787878788,
+          "mean_absolute_deviation_from_human_item_mean": 0.23393939393939392,
+          "item_mean_pearson_r": 0.9884017257812753,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9845132743362831,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Gemini": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.24,
+          "human_mean_on_paired_items": 3.187878787878788,
+          "mean_absolute_deviation_from_human_item_mean": 0.19999999999999993,
+          "item_mean_pearson_r": 0.9947118382812611,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9750632453921214,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Hard Prompt GPT-4o": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.1333333333333333,
+          "human_mean_on_paired_items": 3.187878787878788,
+          "mean_absolute_deviation_from_human_item_mean": 0.26060606060606056,
+          "item_mean_pearson_r": 0.9816261175532204,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9907825432656132,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Lamma-3.1": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.24,
+          "human_mean_on_paired_items": 3.187878787878788,
+          "mean_absolute_deviation_from_human_item_mean": 0.26303030303030295,
+          "item_mean_pearson_r": 0.9840328562649411,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 1.0,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Mixtral": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.1733333333333333,
+          "human_mean_on_paired_items": 3.187878787878788,
+          "mean_absolute_deviation_from_human_item_mean": 0.2472727272727272,
+          "item_mean_pearson_r": 0.9856885579613517,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9955290611028315,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        }
+      }
+    },
+    "political_leaning": {
+      "n_human_annotations": 825,
+      "n_llm_annotations": 600,
+      "human_ordinal_alpha": 0.5695917939666912,
+      "llm_first_round_ordinal_alpha": 0.8635734531529741,
+      "models": {
+        "GPT-3.5": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 2.72,
+          "human_mean_on_paired_items": 2.8678787878787877,
+          "mean_absolute_deviation_from_human_item_mean": 0.46303030303030307,
+          "item_mean_pearson_r": 0.9629195976054168,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9023265142398716,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 2.84,
+          "human_mean_on_paired_items": 2.8678787878787877,
+          "mean_absolute_deviation_from_human_item_mean": 0.6242424242424243,
+          "item_mean_pearson_r": 0.9602709383464467,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.960508701472557,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4o": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 2.9066666666666667,
+          "human_mean_on_paired_items": 2.8678787878787877,
+          "mean_absolute_deviation_from_human_item_mean": 0.6060606060606062,
+          "item_mean_pearson_r": 0.969832491051719,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9503726287262872,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4o-mini": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 2.6933333333333334,
+          "human_mean_on_paired_items": 2.8678787878787877,
+          "mean_absolute_deviation_from_human_item_mean": 0.5236363636363637,
+          "item_mean_pearson_r": 0.9652088599124345,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9663596315578693,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Gemini": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 2.7466666666666666,
+          "human_mean_on_paired_items": 2.8678787878787877,
+          "mean_absolute_deviation_from_human_item_mean": 0.5599999999999999,
+          "item_mean_pearson_r": 0.8730806694242077,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": -0.10776654411764708,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Hard Prompt GPT-4o": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 2.88,
+          "human_mean_on_paired_items": 2.8678787878787877,
+          "mean_absolute_deviation_from_human_item_mean": 0.5818181818181819,
+          "item_mean_pearson_r": 0.968208123015621,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9629373051610668,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Lamma-3.1": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 2.76,
+          "human_mean_on_paired_items": 2.8678787878787877,
+          "mean_absolute_deviation_from_human_item_mean": 0.6703030303030303,
+          "item_mean_pearson_r": 0.9598652899891545,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9924071082390953,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Mixtral": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 2.7333333333333334,
+          "human_mean_on_paired_items": 2.8678787878787877,
+          "mean_absolute_deviation_from_human_item_mean": 0.7066666666666668,
+          "item_mean_pearson_r": 0.9410774233554576,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.967985842985843,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        }
+      }
+    },
+    "emotional_intensity": {
+      "n_human_annotations": 825,
+      "n_llm_annotations": 600,
+      "human_ordinal_alpha": 0.6566613411952138,
+      "llm_first_round_ordinal_alpha": 0.8817929154702259,
+      "models": {
+        "GPT-3.5": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3,
+          "human_mean_on_paired_items": 3.4375757575757575,
+          "mean_absolute_deviation_from_human_item_mean": 0.49575757575757584,
+          "item_mean_pearson_r": 0.9491047846544014,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9303935860058309,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.4266666666666667,
+          "human_mean_on_paired_items": 3.4375757575757575,
+          "mean_absolute_deviation_from_human_item_mean": 0.32848484848484844,
+          "item_mean_pearson_r": 0.964326596746714,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9471127900701565,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4o": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.24,
+          "human_mean_on_paired_items": 3.4375757575757575,
+          "mean_absolute_deviation_from_human_item_mean": 0.3745454545454545,
+          "item_mean_pearson_r": 0.9540205175883145,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9499461786867599,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4o-mini": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.28,
+          "human_mean_on_paired_items": 3.4375757575757575,
+          "mean_absolute_deviation_from_human_item_mean": 0.35636363636363627,
+          "item_mean_pearson_r": 0.9580075955059605,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.98703805846663,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Gemini": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.066666666666667,
+          "human_mean_on_paired_items": 3.4375757575757575,
+          "mean_absolute_deviation_from_human_item_mean": 0.4315151515151516,
+          "item_mean_pearson_r": 0.958336447714423,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9050036258158086,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Hard Prompt GPT-4o": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.0533333333333332,
+          "human_mean_on_paired_items": 3.4375757575757575,
+          "mean_absolute_deviation_from_human_item_mean": 0.503030303030303,
+          "item_mean_pearson_r": 0.9490573953276391,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9384180790960452,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Lamma-3.1": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.3866666666666667,
+          "human_mean_on_paired_items": 3.4375757575757575,
+          "mean_absolute_deviation_from_human_item_mean": 0.27393939393939387,
+          "item_mean_pearson_r": 0.97445181216309,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9799675148890092,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Mixtral": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.066666666666667,
+          "human_mean_on_paired_items": 3.4375757575757575,
+          "mean_absolute_deviation_from_human_item_mean": 0.5260606060606061,
+          "item_mean_pearson_r": 0.9349517984169254,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.9687342410489157,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        }
+      }
+    },
+    "sarcasm": {
+      "n_human_annotations": 825,
+      "n_llm_annotations": 600,
+      "human_ordinal_alpha": 0.1324140462225334,
+      "llm_first_round_ordinal_alpha": 0.04271599375818613,
+      "models": {
+        "GPT-3.5": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.3333333333333335,
+          "human_mean_on_paired_items": 3.753939393939394,
+          "mean_absolute_deviation_from_human_item_mean": 0.5927272727272728,
+          "item_mean_pearson_r": 0.5228173114783893,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.631687242798354,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 4.36,
+          "human_mean_on_paired_items": 3.753939393939394,
+          "mean_absolute_deviation_from_human_item_mean": 0.6375757575757576,
+          "item_mean_pearson_r": 0.6470682107496614,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.12435233160621771,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4o": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 4.066666666666666,
+          "human_mean_on_paired_items": 3.753939393939394,
+          "mean_absolute_deviation_from_human_item_mean": 0.39272727272727265,
+          "item_mean_pearson_r": 0.25888388348861796,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.43360995850622397,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "GPT-4o-mini": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 4.04,
+          "human_mean_on_paired_items": 3.753939393939394,
+          "mean_absolute_deviation_from_human_item_mean": 0.48242424242424237,
+          "item_mean_pearson_r": 0.5092859398428073,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.4824561403508773,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Gemini": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.1866666666666665,
+          "human_mean_on_paired_items": 3.753939393939394,
+          "mean_absolute_deviation_from_human_item_mean": 0.7248484848484849,
+          "item_mean_pearson_r": 0.011485032657297686,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": -0.020833333333333353,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Hard Prompt GPT-4o": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 4.08,
+          "human_mean_on_paired_items": 3.753939393939394,
+          "mean_absolute_deviation_from_human_item_mean": 0.4545454545454544,
+          "item_mean_pearson_r": 0.15946786595486837,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.1783333333333334,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Lamma-3.1": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 4.1066666666666665,
+          "human_mean_on_paired_items": 3.753939393939394,
+          "mean_absolute_deviation_from_human_item_mean": 0.42787878787878775,
+          "item_mean_pearson_r": 0.08326772460269234,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.38271604938271586,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        },
+        "Mixtral": {
+          "n_annotations": 75,
+          "n_paired_items": 25,
+          "llm_mean": 3.9466666666666668,
+          "human_mean_on_paired_items": 3.753939393939394,
+          "mean_absolute_deviation_from_human_item_mean": 0.4327272727272727,
+          "item_mean_pearson_r": 0.4307499056892017,
+          "temporal_consistency_icc3_1": {
+            "icc3_1": 0.5236686390532544,
+            "n_items": 25,
+            "n_rounds": 3
+          }
+        }
+      }
+    }
+  },
+  "input_sha256": "1fd8991df71a3582e3c7e419181f132a2d4e15cb98b1e3cbba23808ae735e5ba"
+}
